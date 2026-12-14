@@ -14,7 +14,7 @@ API and the binary release.
 
 | | Minimum |
 |---|---|
-| iOS | 15.0 |
+| iOS | 16.0 |
 | Xcode | 15+ |
 | Swift | 5.9 |
 
@@ -34,7 +34,7 @@ Or add to `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Mobiki/mobiki-map-sdk", from: "1.0.0")
+    .package(url: "https://github.com/Mobiki/mobiki-map-sdk", from: "1.1.0")
 ]
 ```
 
@@ -55,7 +55,14 @@ func application(_ application: UIApplication,
 }
 ```
 
-> Your API key is provided by Mobiki. Contact **support@mobiki.uk** to get one.
+> Your API key is provided by Mobiki and opens your venues only. Contact
+> **support@mobiki.uk** to get one, with the venue IDs it is for.
+
+Add to your app's `Info.plist`, each with your own wording:
+`NSLocationWhenInUseUsageDescription`, `NSBluetoothAlwaysUsageDescription`,
+`NSMotionUsageDescription`.
+
+The simulator is supported on Apple-silicon Macs.
 
 ---
 
@@ -132,6 +139,17 @@ config.routeAnimationEnabled    = true
 Mobiki.configure(apiKey: "YOUR_API_KEY", config: config)
 ```
 
+### Mobiki's own services
+
+Off unless you turn them on:
+
+```swift
+config.accountsEnabled          = true   // Mobiki accounts: sign-up button, account page
+config.announcementsEnabled     = true   // the venue's announcements (bell)
+config.assistantEnabled         = true   // Kawa, the venue's assistant
+config.usageReportingEnabled    = true   // usage statistics for the venue
+```
+
 ### Route types
 
 | Value | Description |
@@ -202,25 +220,34 @@ step.floor            // Int
 
 ## Example app
 
-`Example/MobikiExample.xcodeproj` is a working host app that consumes
-the SDK via the binary target in this repository. It walks through the
-three common scenarios (just open, preselect room, from-to navigation)
-with an on-screen log so you can watch the delegate callbacks fire.
-
-```bash
-open Example/MobikiExample.xcodeproj
-```
-
-Set your API key in `Example/MobikiExample/AppDelegate.swift`:
-
-```swift
-Mobiki.configure(apiKey: "YOUR_API_KEY")
-```
-
-The hardcoded venue ID points at the public Mobiki demo venue (Perpa).
-Replace it with your own venue ID once you have your API key.
+`Example/MobikiExample.xcodeproj` consumes the SDK through this package. Put
+your API key and venue ID at the top of
+`Example/MobikiExample/AppDelegate.swift`, then run it.
 
 ---
+
+## Data and privacy
+
+The SDK sends to `api.mobiki.uk`, over HTTPS:
+
+- your API key and the ID of the venue that is opened, to download its map and
+  directory, and its ordinary web address (IP) as any server sees it;
+- with `usageReportingEnabled`: the words searched and the companies,
+  categories and routes opened, with a random ID of the install;
+- with `assistantEnabled`: the questions the visitor asks;
+- with `accountsEnabled`: what the visitor enters to sign up and keeps in the
+  account;
+- with `quantumEnabled`: air pressure readings with the floor they were taken
+  on, and a random ID of the install;
+- with `quantumEnabled` and `usageReportingEnabled`: the device model and iOS
+  version as well.
+
+Street maps around a venue come from OpenFreeMap (`tiles.openfreemap.org`),
+which sees the area shown and the device's IP address. The framework carries
+a privacy manifest (`PrivacyInfo.xcprivacy`).
+
+---
+
 
 ## Errors
 
@@ -228,7 +255,7 @@ Replace it with your own venue ID once you have your API key.
 |---|---|
 | `invalidApiKey` | API key not recognised or inactive |
 | `licenseExpired` | License period ended |
-| `venueNotFound` | Venue ID not registered for this key |
+| `venueNotFound` | No such venue, or the API key is not for it |
 | `networkUnavailable` | No internet connection |
 
 ---
@@ -237,3 +264,11 @@ Replace it with your own venue ID once you have your API key.
 
 **Email:** support@mobiki.uk
 **Web:** https://mobiki.uk
+
+---
+
+## Licence
+
+Free to download and to build into your applications; the Mobiki service and
+venue data need an API key. See [LICENSE.txt](LICENSE.txt) and
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).

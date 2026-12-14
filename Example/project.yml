@@ -2,7 +2,7 @@ name: MobikiExample
 options:
   bundleIdPrefix: uk.mobiki
   deploymentTarget:
-    iOS: "15.0"
+    iOS: "16.0"
   xcodeVersion: "15"
 
 packages:
@@ -13,7 +13,7 @@ targets:
   MobikiExample:
     type: application
     platform: iOS
-    deploymentTarget: "15.0"
+    deploymentTarget: "16.0"
     sources:
       - MobikiExample
     dependencies:

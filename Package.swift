@@ -3,15 +3,15 @@ import PackageDescription
 
 let package = Package(
     name: "MobikiSDK",
-    platforms: [.iOS(.v15)],
+    platforms: [.iOS(.v16)],
     products: [
         .library(name: "MobikiSDK", targets: ["MobikiSDK"])
     ],
     targets: [
         .binaryTarget(
             name: "MobikiSDK",
-            url: "https://github.com/Mobiki/mobiki-map-sdk/releases/download/v1.0.12/MobikiSDK.xcframework.zip",
-            checksum: "006949a5de36d1c91e481c7871de3852a9ffa24ef575042532052b84fcfc2c0e"
+            url: "https://github.com/Mobiki/mobiki-map-sdk/releases/download/v1.1.0/MobikiSDK.xcframework.zip",
+            checksum: "0a50bfc621c85976dfe2d9cb13daff27fe663bdfa4139a0ed0368691bb41ed47"
         )
     ]
 )

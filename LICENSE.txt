@@ -1,0 +1,43 @@
+MOBIKI SDK LICENCE
+Copyright (c) 2026 Mobiki. All rights reserved.
+
+This licence covers the Mobiki SDK in binary form, its documentation and its
+updates (the "SDK"). By using the SDK you accept it. A signed agreement
+between you and Mobiki comes before this text where the two differ.
+
+1. What you may do. You may download the SDK free of charge, build it into
+   your own applications, test it, and distribute it to your users as a part
+   of those applications. This permission is worldwide, non-exclusive and not
+   transferable.
+
+2. API key. The SDK shows venues served by Mobiki with an API key that Mobiki
+   issues for named venues. The licence gives no right to a key, to the Mobiki
+   service or to any venue's data; those are agreed with Mobiki separately and
+   may be charged for. Use a key only for the venues it was issued for.
+
+3. What you may not do. You may not distribute the SDK on its own or as a
+   development kit of your own; take it apart, decompile or modify it, except
+   where the law gives you that right regardless of this text; extract, copy
+   or republish venue maps or directories obtained through it; or remove its
+   copyright notices or the map credits it shows.
+
+4. Example code. The code in the Example folder may be copied, changed and
+   used in your applications without restriction.
+
+5. Open source. The SDK contains open source software. Its licences are in
+   THIRD-PARTY-NOTICES.txt and nothing here limits the rights they give you.
+
+6. Your users' data. What the SDK sends to Mobiki is described in the README
+   ("Data and privacy"). You are responsible for informing your users.
+
+7. End. This permission ends if you break these terms and do not put it right
+   within 30 days of being told. Applications already in your users' hands may
+   keep the copy of the SDK they contain.
+
+8. No warranty. The SDK is provided "as is", without warranty of any kind. To
+   the extent the law allows, Mobiki is not liable for damage that arises from
+   its use. Nothing here limits liability that cannot be limited by law.
+   Indoor positions and routes are guidance: do not rely on them for emergency
+   evacuation or where an error could cause injury.
+
+Questions and other terms: support@mobiki.uk
